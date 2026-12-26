@@ -8,7 +8,7 @@
   <a href="https://github.com/abhisheikadithiya-b/docgraph/releases/tag/v5.2"><img alt="Release v5.2" src="https://img.shields.io/github/v/release/abhisheikadithiya-b/docgraph?style=flat-square&amp;label=release&amp;color=0f766e"></a>
   <a href="MANIFEST.sha256"><img alt="SHA-256 manifest" src="https://img.shields.io/badge/checksums-SHA--256-334155?style=flat-square"></a>
   <a href="code/requirements.txt"><img alt="Benchmark: TAT-QA" src="https://img.shields.io/badge/benchmark-TAT--QA-334155?style=flat-square"></a>
-  <a href="#licence"><img alt="Licence: not specified" src="https://img.shields.io/badge/licence-not%20specified-9ca3af?style=flat-square"></a>
+  <a href="#licence"><img alt="Licence: MIT (code) / CC BY 4.0 (paper)" src="https://img.shields.io/badge/licence-MIT%20%2B%20CC%20BY%204.0-22c55e?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -134,7 +134,9 @@ metadata. See [`CHANGELOG.md`](CHANGELOG.md) for the exact page-by-page list.
 
 ```text
 .
-├── paper/DocGraph_Paper_v5.2.pdf     # 54-page manuscript (v5.2)
+├── paper/
+│   ├── DocGraph_Paper_v5.2.pdf       # 54-page manuscript (v5.2), CC BY 4.0
+│   └── LICENSE.md                    # CC BY 4.0 scope for paper + visual assets
 ├── protocol/PRE_REGISTRATION.md      # frozen pre-registration protocol
 ├── code/                             # training + evaluation scripts and docs
 │   ├── scripts/                      # pipeline, model, eval, post-hoc stats
@@ -153,6 +155,7 @@ metadata. See [`CHANGELOG.md`](CHANGELOG.md) for the exact page-by-page list.
 ├── .github/workflows/verify.yml      # CI: manifest check + syntax check
 ├── CHANGELOG.md                      # page-by-page v5.2 changes
 ├── CITATION.cff                      # GitHub "Cite this repository" metadata
+├── LICENSE                           # MIT for code, notebooks, results, records
 ├── MANIFEST.sha256                   # checksums for every file except itself
 └── README.md
 ```
@@ -210,7 +213,14 @@ Training commands for j80 and j81 (and the anchors) are in
 controls ran on Kaggle Tesla T4 with LoRA rank 16 (`--serialize shuffle_rc`)
 and rank 57 (`--serialize structured`) respectively.
 
-## Still not done / known gaps
+## Limitations of this release
+
+- **Not run:** Gate 2 (V1 and V2 were dropped under the protocol's cut order) and intermediate corruption levels (only full shuffling was tested).
+- **Registration:** the protocol was not externally registered; timing evidence is local file metadata and a hash.
+- **Reproducibility:** model checkpoints and most raw outputs (including the test split) are not included. `canonical_stats.py` and `run_pairs.sh`, cited in the paper, are not available, so not every table can be regenerated.
+- **Compute:** 16 of 56 job records have no recorded time.
+
+### Detailed gaps
 
 | Area | Status |
 |---|---|
@@ -228,7 +238,7 @@ and rank 57 (`--serialize structured`) respectively.
 | **Manuscript front matter** | Author, affiliation, contact, target venue and submission ID are blank (`-`) on page 1 of the PDF. |
 | **Appendix B editorial note** | The TAT-DQA per-seed EM row still says "verify against raw files". The values were verified locally against raw outputs (j36 60.04/66.37, j37 60.22/66.97, j38 58.70/65.59, j39 58.58/65.53); the note remains in the PDF. |
 | **Other optional analyses** | Appendix K.4 lists items not computed: ablation breakdowns by scale and table size, full TAT-DQA breakdowns, multiple-comparison corrections, and truncation causality. Some noise/test seed-level intervals in Table 24b are dashes. |
-| **Licence** | No licence file included. See [Licence](#licence). |
+| **Third-party terms** | TAT-QA, SigLIP, Qwen2.5, SmolLM and other third-party datasets/models are not redistributed here and remain subject to their own licences (recorded in `data/licences.csv`). |
 
 ## Data and repository notes
 
@@ -275,13 +285,21 @@ manuscript author list changes when the front matter is filled in.
 
 ## Licence
 
-No licence file is included for the manuscript, code, or this bundle. Without a
-licence, default copyright applies and others do not receive reuse rights; the
-author should choose and add a licence (for example MIT for code and CC BY 4.0
-for the paper) if reuse should be permitted. Third-party dataset and model
-licence strings are quoted exactly, with sources and access date (2026-12-25),
-in `data/licences.csv`; the manuscript's Section 9 Licences paragraph
-summarises them.
+Copyright © 2026 Abhisheik Adithiya B.
+
+- **Code, notebooks, results, data records, protocol and repository docs:** MIT
+  License — see [`LICENSE`](LICENSE).
+- **Manuscript PDF (`paper/DocGraph_Paper_v5.2.pdf`) and visual assets
+  (`assets/`):** Creative Commons Attribution 4.0 International (CC BY 4.0) —
+  see [`paper/LICENSE.md`](paper/LICENSE.md). You may share and adapt them for
+  any purpose, including commercial, with appropriate attribution, a link to
+  the licence, and an indication of changes.
+
+Third-party datasets and models (for example TAT-QA, SigLIP, Qwen2.5, SmolLM)
+are not redistributed here and remain subject to their own licences. Licence
+strings, sources and the access date (2026-12-25) are recorded in
+`data/licences.csv`; the manuscript's Section 9 Licences paragraph summarises
+them. These third-party terms are not overridden by the repository licences.
 
 ## Repository, releases and verification
 
