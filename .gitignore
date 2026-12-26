@@ -1,0 +1,22 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Local data, caches, render outputs, checkpoints
+data/rendered/
+data/graphs/
+data/tatqa_dataset*.json
+out/
+checkpoints/
+*.pt
+*.safetensors
+*.zip
+*.log
+
+# OS / desktop metadata
+.directory
+.DS_Store
+.official/

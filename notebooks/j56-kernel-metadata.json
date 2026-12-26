@@ -1,0 +1,25 @@
+{
+  "id": "adithiyab/j56-notebook",
+  "id_no": 153947316,
+  "title": " j56 notebook",
+  "code_file": "j56-notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "adithiyab/docgraph-v2-code",
+    "adithiyab/j00e-base-lr2e4-s0-ful",
+    "adithiyab/j00f-dg-lr2e4-s0-full"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}

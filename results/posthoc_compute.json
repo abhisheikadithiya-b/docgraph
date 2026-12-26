@@ -1,0 +1,61 @@
+{
+ "generated": "2026-12-26T07:47:06+05:30",
+ "note": "j80 and j81 were run post-hoc on 2026-12-26 after the frozen gates and test evaluation. Only their Kaggle log spans are added here; data/runtimes.csv remains the unedited v5.1 snapshot (54 job rows + totals).",
+ "jobs": {
+  "j80": {
+   "ref": "adithiyab/j80-base-shuf-rc-s0-posthoc",
+   "output_dir": "j80_coord_text_s0",
+   "log_first_time_s": 7.026144,
+   "log_last_time_s": 6026.3777,
+   "log_start": "+00:00:07.03",
+   "log_end": "+01:40:26.38",
+   "n_log_events": 212,
+   "span_seconds": 6019.352,
+   "runtime_hours": 1.672,
+   "runtime_hours_exact": 1.6720420989966667,
+   "prompt_gate_lines": [
+    "PASS: 160/160 checked tables have exactly the baseline context tokens."
+   ],
+   "log_source": "Kaggle API kernels_logs_stream persisted session log; event time = seconds since session start; runtime = last - first (same convention as j20 in data/runtimes.csv)"
+  },
+  "j81": {
+   "ref": "adithiyab/j81-baseline-lora-rank-57-seed-0-post-hoc",
+   "output_dir": "j81_capacity_s0",
+   "log_first_time_s": 7.145505,
+   "log_last_time_s": 5590.887721,
+   "log_start": "+00:00:07.15",
+   "log_end": "+01:33:10.89",
+   "n_log_events": 209,
+   "span_seconds": 5583.742,
+   "runtime_hours": 1.551,
+   "runtime_hours_exact": 1.551039504438611,
+   "prompt_gate_lines": [
+    "PASS: 120/120 checked tables have exactly the baseline context tokens."
+   ],
+   "log_source": "Kaggle API kernels_logs_stream persisted session log; event time = seconds since session start; runtime = last - first (same convention as j20 in data/runtimes.csv)"
+  }
+ },
+ "totals": {
+  "base_job_records": 54,
+  "base_valued_records": 38,
+  "base_unknown_records": 16,
+  "base_log_rows": 19,
+  "base_log_hours": 36.1636,
+  "base_archive_rows": 19,
+  "base_archive_hours": 28.791,
+  "base_total_hours": 64.9546,
+  "added_job_records": 2,
+  "added_hours": 3.2231,
+  "added_hours_exact": 3.2230816034352774,
+  "job_records": 56,
+  "valued_records": 40,
+  "unknown_records": 16,
+  "log_rows": 21,
+  "log_hours": 39.3867,
+  "log_hours_exact": 39.38668160343528,
+  "archive_rows": 19,
+  "archive_hours": 28.791,
+  "total_hours": 68.1777,
+  "total_hours_exact": 68.17768160343527
+ }
+}

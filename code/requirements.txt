@@ -1,0 +1,12 @@
+# Kaggle/Colab already have torch + torchvision; do not reinstall them.
+transformers>=4.44
+peft>=0.12
+accelerate>=0.33
+pillow
+numpy
+pandas
+scipy
+tqdm
+# OCR calibration only (11_ocr_calib.py):
+# pytesseract
+# rapidfuzz

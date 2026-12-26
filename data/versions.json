@@ -1,0 +1,353 @@
+{
+  "task": "PART 2 package versions of the training jobs",
+  "access_date": "2026-12-25",
+  "requested_examples": {
+    "docgraph_training_job_j20": {
+      "log_found": true,
+      "log_path": "/tmp/opencode/kaggle_logs/j20-docgraph-shuffle.log",
+      "status": "log found but the setup cell only runs pip install and prints no package versions",
+      "versions": {
+        "torch": "UNKNOWN: not printed in j20 log",
+        "transformers": "UNKNOWN: not printed in j20 log",
+        "peft": "UNKNOWN: not printed in j20 log",
+        "accelerate": "UNKNOWN: not printed in j20 log",
+        "pandas": "UNKNOWN: not printed in j20 log",
+        "numpy": "UNKNOWN: not printed in j20 log",
+        "scipy": "UNKNOWN: not printed in j20 log"
+      },
+      "source": "/tmp/opencode/kernels/j20-docgraph-shuffle.json cell 1: '!pip install -q -U \"transformers>=4.44\" peft accelerate' (no print); j20 log has no version line"
+    },
+    "docgraph_training_job_j00f": {
+      "log_found": false,
+      "status": "log missing",
+      "versions": {
+        "torch": "UNKNOWN: j00f log missing",
+        "transformers": "UNKNOWN: j00f log missing",
+        "peft": "UNKNOWN: j00f log missing",
+        "accelerate": "UNKNOWN: j00f log missing",
+        "pandas": "UNKNOWN: j00f log missing",
+        "numpy": "UNKNOWN: j00f log missing",
+        "scipy": "UNKNOWN: j00f log missing"
+      },
+      "source": "UNKNOWN: no j00f log in /tmp/opencode/kaggle_logs, /tmp/opencode/kaggle_logs_extra, /tmp/opencode/kaggle_logs_all, or local archive; kaggle kernels list --mine does not list j00f"
+    },
+    "baseline_job_j00e": {
+      "log_found": false,
+      "status": "log missing",
+      "versions": {
+        "torch": "UNKNOWN: j00e log missing",
+        "transformers": "UNKNOWN: j00e log missing",
+        "peft": "UNKNOWN: j00e log missing",
+        "accelerate": "UNKNOWN: j00e log missing",
+        "pandas": "UNKNOWN: j00e log missing",
+        "numpy": "UNKNOWN: j00e log missing",
+        "scipy": "UNKNOWN: j00e log missing"
+      },
+      "source": "UNKNOWN: no j00e log in /tmp/opencode/kaggle_logs, /tmp/opencode/kaggle_logs_extra, /tmp/opencode/kaggle_logs_all, or local archive; kaggle kernels list --mine does not list j00e"
+    },
+    "baseline_job_j22": {
+      "log_found": false,
+      "status": "log missing",
+      "versions": {
+        "torch": "UNKNOWN: j22 log missing",
+        "transformers": "UNKNOWN: j22 log missing",
+        "peft": "UNKNOWN: j22 log missing",
+        "accelerate": "UNKNOWN: j22 log missing",
+        "pandas": "UNKNOWN: j22 log missing",
+        "numpy": "UNKNOWN: j22 log missing",
+        "scipy": "UNKNOWN: j22 log missing"
+      },
+      "source": "UNKNOWN: no j22 log in /tmp/opencode/kaggle_logs, /tmp/opencode/kaggle_logs_extra, /tmp/opencode/kaggle_logs_all, or local archive; kaggle kernels list --mine does not list j22"
+    }
+  },
+  "available_docgraph_training_logs_with_version_prints": {
+    "j66": {
+      "log_path": "/tmp/opencode/kaggle_logs/j66-dg-shuf-nograph-s0-posthoc.log",
+      "printed_line": "2.11.0+cu130 True 5.20.2 0.21.2",
+      "printed_at_log_time_s": 40.48,
+      "print_statement_source": "/tmp/opencode/kernels/j66-dg-shuf-nograph-s0-posthoc.json cell 1: print(torch.__version__, torch.cuda.is_available(), transformers.__version__, peft.__version__)",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "peft": "0.21.2",
+        "accelerate": "UNKNOWN: not printed in j66 log",
+        "pandas": "UNKNOWN: not printed in j66 log",
+        "numpy": "UNKNOWN: not printed in j66 log",
+        "scipy": "UNKNOWN: not printed in j66 log",
+        "torch_cuda_available": "True"
+      }
+    },
+    "j67": {
+      "log_path": "/tmp/opencode/kaggle_logs/j67-dg-shuf-novision-s0-posthoc.log",
+      "printed_line": "2.11.0+cu130 True 5.20.2 0.21.2",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "peft": "0.21.2",
+        "accelerate": "UNKNOWN: not printed in j67 log",
+        "pandas": "UNKNOWN: not printed in j67 log",
+        "numpy": "UNKNOWN: not printed in j67 log",
+        "scipy": "UNKNOWN: not printed in j67 log",
+        "torch_cuda_available": "True"
+      }
+    },
+    "j74": {
+      "log_path": "/tmp/opencode/kaggle_logs/j74-dg-shuf-novision-s1-posthoc.log",
+      "printed_line": "2.11.0+cu130 True 5.20.2 0.21.2",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "peft": "0.21.2",
+        "accelerate": "UNKNOWN: not printed in j74 log",
+        "pandas": "UNKNOWN: not printed in j74 log",
+        "numpy": "UNKNOWN: not printed in j74 log",
+        "scipy": "UNKNOWN: not printed in j74 log",
+        "torch_cuda_available": "True"
+      }
+    },
+    "j75": {
+      "log_path": "/tmp/opencode/kaggle_logs/j75-dg-shuf-nograph-novision-s1-posthoc.log",
+      "printed_line": "2.11.0+cu130 True 5.20.2 0.21.2",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "peft": "0.21.2",
+        "accelerate": "UNKNOWN: not printed in j75 log",
+        "pandas": "UNKNOWN: not printed in j75 log",
+        "numpy": "UNKNOWN: not printed in j75 log",
+        "scipy": "UNKNOWN: not printed in j75 log",
+        "torch_cuda_available": "True"
+      }
+    },
+    "j76": {
+      "log_path": "/tmp/opencode/kaggle_logs/j76-dg-struct-nograph-s0-posthoc.log",
+      "printed_line": "2.11.0+cu130 True 5.20.2 0.21.2",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "peft": "0.21.2",
+        "accelerate": "UNKNOWN: not printed in j76 log",
+        "pandas": "UNKNOWN: not printed in j76 log",
+        "numpy": "UNKNOWN: not printed in j76 log",
+        "scipy": "UNKNOWN: not printed in j76 log",
+        "torch_cuda_available": "True"
+      }
+    },
+    "j77": {
+      "log_path": "/tmp/opencode/kaggle_logs/j77-dg-struct-novision-s0-posthoc.log",
+      "printed_line": "2.11.0+cu130 True 5.20.2 0.21.2",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "peft": "0.21.2",
+        "accelerate": "UNKNOWN: not printed in j77 log",
+        "pandas": "UNKNOWN: not printed in j77 log",
+        "numpy": "UNKNOWN: not printed in j77 log",
+        "scipy": "UNKNOWN: not printed in j77 log",
+        "torch_cuda_available": "True"
+      }
+    },
+    "j79": {
+      "log_path": "/tmp/opencode/kaggle_logs/j79-dg-shuf-zerobox-s0-posthoc.log",
+      "printed_line": "2.11.0+cu130 True 5.20.2 0.21.2",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "peft": "0.21.2",
+        "accelerate": "UNKNOWN: not printed in j79 log",
+        "pandas": "UNKNOWN: not printed in j79 log",
+        "numpy": "UNKNOWN: not printed in j79 log",
+        "scipy": "UNKNOWN: not printed in j79 log",
+        "torch_cuda_available": "True"
+      }
+    }
+  },
+  "available_baseline_training_logs": {
+    "j38": {
+      "log_path": "/tmp/opencode/kaggle_logs/j38-base-tatdqa-s0.log",
+      "status": "log found but setup cell prints only pymupdf/tesseract, no torch/transformers/peft/accelerate/pandas/numpy/scipy versions",
+      "printed_line": "pymupdf 2.3 | tesseract 5.3.4",
+      "versions": {
+        "torch": "UNKNOWN: not printed in j38 log",
+        "transformers": "UNKNOWN: not printed in j38 log",
+        "peft": "UNKNOWN: not printed in j38 log",
+        "accelerate": "UNKNOWN: not printed in j38 log",
+        "pandas": "UNKNOWN: not printed in j38 log",
+        "numpy": "UNKNOWN: not printed in j38 log",
+        "scipy": "UNKNOWN: not printed in j38 log",
+        "pymupdf": "2.3",
+        "tesseract": "5.3.4"
+      }
+    },
+    "j39": {
+      "log_path": "/tmp/opencode/kaggle_logs/j39-base-tatdqa-s1.log",
+      "status": "log found but setup cell prints only pymupdf/tesseract, no torch/transformers/peft/accelerate/pandas/numpy/scipy versions",
+      "printed_line": "pymupdf 2.3 | tesseract 5.3.4",
+      "versions": {
+        "torch": "UNKNOWN: not printed in j39 log",
+        "transformers": "UNKNOWN: not printed in j39 log",
+        "peft": "UNKNOWN: not printed in j39 log",
+        "accelerate": "UNKNOWN: not printed in j39 log",
+        "pandas": "UNKNOWN: not printed in j39 log",
+        "numpy": "UNKNOWN: not printed in j39 log",
+        "scipy": "UNKNOWN: not printed in j39 log",
+        "pymupdf": "2.3",
+        "tesseract": "5.3.4"
+      }
+    },
+    "j39b": {
+      "log_path": "/tmp/opencode/kaggle_logs/j39b-a-n5.log",
+      "status": "log found but setup cell prints only pymupdf/tesseract, no torch/transformers/peft/accelerate/pandas/numpy/scipy versions",
+      "printed_line": "pymupdf 2.3 | tesseract 5.3.4",
+      "versions": {
+        "torch": "UNKNOWN: not printed in j39b log",
+        "transformers": "UNKNOWN: not printed in j39b log",
+        "peft": "UNKNOWN: not printed in j39b log",
+        "accelerate": "UNKNOWN: not printed in j39b log",
+        "pandas": "UNKNOWN: not printed in j39b log",
+        "numpy": "UNKNOWN: not printed in j39b log",
+        "scipy": "UNKNOWN: not printed in j39b log",
+        "pymupdf": "2.3",
+        "tesseract": "5.3.4"
+      }
+    }
+  },
+  "other_version_evidence": {
+    "j56_test_eval_log": {
+      "log_path": "/tmp/opencode/kaggle_logs/j56-notebook.log",
+      "printed_line": "torch 2.11.0+cu130 | transformers 5.20.2 | peft 0.21.2 | accelerate 1.15.0 | PIL 13.0.0",
+      "printed_at_log_time_s": 38.88,
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "peft": "0.21.2",
+        "accelerate": "1.15.0",
+        "PIL": "13.0.0",
+        "pandas": "UNKNOWN: not printed in j56 log",
+        "numpy": "UNKNOWN: not printed in j56 log",
+        "scipy": "UNKNOWN: not printed in j56 log"
+      }
+    },
+    "j78_final_benchmark_log": {
+      "log_path": "/tmp/opencode/kaggle_logs/notebook1512010331.log",
+      "printed_line": "2.11.0+cu130 cuda True | transformers 5.20.2 | peft 0.21.2",
+      "printed_at_log_time_s": 46.48,
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "peft": "0.21.2",
+        "accelerate": "UNKNOWN: not printed in j78 log",
+        "pandas": "UNKNOWN: not printed in j78 log",
+        "numpy": "UNKNOWN: not printed in j78 log",
+        "scipy": "UNKNOWN: not printed in j78 log"
+      },
+      "benchmark_meta": {
+        "source": "/home/adithiya/Downloads/paper_outputs_bundle_2026-12-22/j78_efficiency/benchmark.json meta",
+        "timestamp_utc": "2026-12-22T00:08:39Z",
+        "gpu": "Tesla T4",
+        "gpu_count": 2,
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "transformers": "5.20.2",
+        "peft": "0.21.2",
+        "python": "3.13.16"
+      }
+    },
+    "j49_benchmark_meta": {
+      "log_path": "/tmp/opencode/kaggle_logs/j49-efficiency-final.log",
+      "log_size_bytes": 0,
+      "status": "log is empty; versions below are from benchmark.json meta inside j49_efficiency_small.zip, not from a training log",
+      "benchmark_meta": {
+        "source": "/home/adithiya/Downloads/j49_efficiency_small.zip -> out/j49_efficiency/benchmark.json meta",
+        "timestamp_utc": "2026-12-19T16:03:56Z",
+        "gpu": "Tesla T4",
+        "gpu_count": 2,
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "transformers": "5.27.1",
+        "peft": "0.22.0",
+        "python": "3.13.16"
+      }
+    },
+    "j48_vlm_log": {
+      "log_path": "/home/adithiya/Downloads/j48_manual/notebook-b.log",
+      "printed_line": "pymupdf 2.3 | tesseract 5.3.4",
+      "versions": {
+        "torch": "UNKNOWN: not printed in j48 log",
+        "transformers": "UNKNOWN: not printed in j48 log",
+        "peft": "UNKNOWN: not printed in j48 log",
+        "accelerate": "UNKNOWN: not printed in j48 log",
+        "pandas": "UNKNOWN: not printed in j48 log",
+        "numpy": "UNKNOWN: not printed in j48 log",
+        "scipy": "UNKNOWN: not printed in j48 log",
+        "pymupdf": "2.3",
+        "tesseract": "5.3.4"
+      }
+    }
+  },
+  "python_and_cuda": {
+    "python_explicit_prints": {
+      "j78_benchmark_meta": "3.13.16 (benchmark.json meta)",
+      "j49_benchmark_meta": "3.13.16 (benchmark.json meta)"
+    },
+    "python_path_evidence_only": "Logs j56, j78, j48, j66 etc. contain warning paths /usr/local/lib/python3.13/dist-packages/...; no explicit 'Python 3.x' version line was printed in the training logs.",
+    "cuda_explicit_prints": {
+      "j78_benchmark_meta": "13.0 (benchmark.json meta)",
+      "j49_benchmark_meta": "13.0 (benchmark.json meta)",
+      "torch_wheel_suffix": "torch 2.11.0+cu130 printed in j56/j66/j67/j74/j75/j76/j77/j78/j79 logs; j66 etc. also print torch.cuda.is_available() = True"
+    }
+  },
+  "missing_logs": [
+    "j00a",
+    "j00b",
+    "j00c",
+    "j00d",
+    "j00e",
+    "j00f",
+    "j01",
+    "j02",
+    "j04",
+    "j05",
+    "j06",
+    "j07",
+    "j08",
+    "j09",
+    "j10",
+    "j11",
+    "j12",
+    "j13",
+    "j14",
+    "j15",
+    "j18",
+    "j19",
+    "j22",
+    "j23",
+    "j24",
+    "j25",
+    "j36",
+    "j37",
+    "j68",
+    "j73",
+    "x00",
+    "x01",
+    "x02",
+    "x03"
+  ],
+  "logs_found_without_package_version_prints": [
+    "j16",
+    "j17",
+    "j20",
+    "j21",
+    "j26",
+    "j38",
+    "j39",
+    "j39b",
+    "j39c",
+    "j48"
+  ],
+  "notes": [
+    "The task's example setup cell (printing torch, transformers, peft, accelerate, pandas, numpy, scipy) was not present in any fetched training log. The post-hoc DocGraph notebooks (j66 etc.) print only torch, torch.cuda.is_available(), transformers, peft; j56 prints torch, transformers, peft, accelerate, PIL; j78 prints torch, cuda availability, transformers, peft.",
+    "No fetched log prints pandas, numpy, or scipy versions.",
+    "j20 log exists but its setup cell only runs pip install; j00e, j00f, j22 logs are missing."
+  ]
+}
