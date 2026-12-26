@@ -1,108 +1,185 @@
-# DocGraph: When Reading Order Breaks — manuscript v5.2 release
+<p align="center">
+  <img src="assets/banner.png" alt="DocGraph — When Reading Order Breaks (manuscript v5.2, 2026-12-26)" width="100%">
+</p>
 
-This repository contains the revised 54-page manuscript
+<p align="center">
+  <a href="paper/DocGraph_Paper_v5.2.pdf"><img alt="Manuscript v5.2" src="https://img.shields.io/badge/manuscript-v5.2-0f766e?style=flat-square"></a>
+  <a href="https://github.com/abhisheikadithiya-b/docgraph/actions/workflows/verify.yml"><img alt="Verify release" src="https://github.com/abhisheikadithiya-b/docgraph/actions/workflows/verify.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/abhisheikadithiya-b/docgraph/releases/tag/v5.2"><img alt="Release v5.2" src="https://img.shields.io/github/v/release/abhisheikadithiya-b/docgraph?style=flat-square&amp;label=release&amp;color=0f766e"></a>
+  <a href="MANIFEST.sha256"><img alt="SHA-256 manifest" src="https://img.shields.io/badge/checksums-SHA--256-334155?style=flat-square"></a>
+  <a href="code/requirements.txt"><img alt="Benchmark: TAT-QA" src="https://img.shields.io/badge/benchmark-TAT--QA-334155?style=flat-square"></a>
+  <a href="#licence"><img alt="Licence: not specified" src="https://img.shields.io/badge/licence-not%20specified-9ca3af?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <strong>Cell geometry helps small language models answer questions over financial tables —<br>
+  but the evidence does not show an advantage of the graph architecture over simpler controls.</strong>
+</p>
+
+---
+
+## Overview
+
+DocGraph is a research release on table question answering (TAT-QA). It asks
+whether giving a small language model the geometry of a table's cells — their
+bounding boxes and layout graph — helps it answer questions over financial
+tables. The release contains the revised 54-page manuscript
 **`paper/DocGraph_Paper_v5.2.pdf`** (version 5.2, dated 2026-12-26), the
 training and evaluation code, the exact Kaggle notebooks for the once-only test
 run and the two post-hoc controls, the frozen pre-registration protocol,
-selected official evaluation files, and the supporting research records. It
-supersedes the v5.1 release (v5.1 is preserved separately and is not duplicated
-here).
+selected official evaluation files, and the supporting research records.
 
 v5.2 adds the first real results for two controls that earlier drafts listed as
 proposed: a text baseline given each cell's row and column in its prompt (j80)
-and a capacity-matched baseline (j81). Both were run **post-hoc with a single
-seed** after the frozen gates and the once-only test evaluation. They are
-labelled exploratory throughout and change no gate outcome.
+and a capacity-matched baseline (j81).
 
-## Contents
+> [!IMPORTANT]
+> **Everything added in v5.2 is post-hoc and exploratory.** j80 and j81 were run
+> on 2026-12-26, after the frozen pre-registered gates and the once-only held-out
+> test evaluation. Both use seed 0 and change no gate outcome. The
+> pre-registered primary claim (Gates 1 and 3) is **not supported**.
 
-| Path | What it is |
-|---|---|
-| `paper/DocGraph_Paper_v5.2.pdf` | Revised 54-page manuscript (version 5.2). SHA-256 `a84bf2420a2c787f429121897c9f0d7f6b6bebd60f5cca18881730ca88d2d340`. |
-| `CHANGELOG.md` | Page-by-page list of what changed in v5.2 relative to v5.1. |
-| `protocol/PRE_REGISTRATION.md` | Frozen pre-registration protocol (dated 2026-12-15). SHA-256 `5265ff793a630b5163a1c05271512a4fdef2347f52b3d095ac43caeb0073a956`, matching Appendix E of the paper. File bytes are unchanged. |
-| `code/` | Training and evaluation scripts, shared modules, requirements, run templates and project docs. Start with `code/README.md`. |
-| `notebooks/` | Exact private Kaggle notebooks (and metadata) for the once-only test evaluation (j56) and the two post-hoc controls (j80, j81). See `notebooks/README.md`. |
-| `results/` | Official TAT-QA dev scores for the four anchor runs and the two post-hoc controls, plus paired statistics and log-span timing. See `results/README.md`. |
-| `data/` | Supporting research records from 2026-12-25: run ledger (`runtimes.csv`, 54 job rows in the v5.1 snapshot), data-collection report, licences, truncation, preprocessing cost, TAT-DQA summaries, versions, reference check, and the original proposal for the two controls. See `data/README.md`; these files are unedited historical records. |
-| `MANIFEST.sha256` | SHA-256 checksums for every file in this package except the manifest itself. |
+> [!NOTE]
+> **v5.1 is preserved separately** and is not duplicated in this repository.
+> Pre-registered outcomes, test results, and existing table values are unchanged
+> in v5.2. See [`CHANGELOG.md`](CHANGELOG.md) for the page-by-page diff.
 
-## Status at a glance (v5.2)
+## Key results
 
-### Pre-registered outcomes (unchanged from v5.1)
+![Key results chart](assets/results.png)
 
-- **Primary pre-registered Gates 1 and 3 failed.** Gate 1 (flat input): +0.92 EM
-  against +3.00 required. Gate 3 (TAT-DQA): +1.49 EM against +3.00 required.
-  The primary pre-registered claim is not supported.
-- **Gate 2 was not evaluated.** Its two variants, V1 (graph-biased attention)
-  and V2 (cell-level visual cross-attention), were dropped before running under
-  the protocol's cut order; no Gate 2 result exists.
-- **Gate 4 passed with a weak margin:** fine-tuned DocGraph vs fine-tuned
-  patch-VLM (SmolVLM-500M): 72.54 vs 48.38 EM; p50 103.73 vs 116.16 ms. The
-  comparison is not like-for-like.
-- **Once-only held-out test (j56, n = 1,663):** baseline 67.83 EM / 75.76 F1;
-  DocGraph 68.67 EM / 76.59 F1; difference +0.84 EM points, exact McNemar
-  p = 0.3326, table-clustered 95% CI [-0.72, +2.41]. There was no rerun or
-  tuning on test.
-- **Scrambled-order result:** +11.09 EM over the text baseline (2 seeds), and
-  DocGraph's gain disappears when cell box coordinates are zeroed.
+Official TAT-QA dev scores, single seed 0, n = 1,668. All numbers come from the
+official TAT-QA scorer. P-values are exact McNemar tests; intervals are
+table-clustered 95% bootstrap CIs.
 
-### New post-hoc baseline controls (single seed, dev, n = 1,668)
+**Structured input (clean row order)**
 
-Both controls were run on 2026-12-26 after the frozen gates and test
-evaluation. Both are exploratory and do not alter any gate outcome. The
-official TAT-QA scorer was used for every number; prompt-consistency gates
-passed (160/160 table cases for j80, 120/120 for j81).
+| Run | System | Trainable params | EM / F1 | Paired comparison |
+|---|---|---:|---|---|
+| `j00e` | Text baseline (LoRA rank 16) | 8,798,208 | 70.50 / 77.82 | anchor |
+| `j81` | Capacity-matched baseline (LoRA rank 57, **post-hoc**) | 31,343,616 | 71.58 / 78.14 | vs `j00e`: +1.08 EM, p = 0.2125, CI [−0.60, +2.76] |
+| `j00f` | DocGraph (LoRA rank 16) | 31,229,569 | 72.54 / 79.32 | vs `j00e`: +2.04 EM, p = 0.0188; vs `j81`: +0.96 EM, p = 0.296, CI [−0.66, +2.58] |
 
-| Run | System | Trainable params | Condition | EM / F1 | Comparison | Delta EM | McNemar p | Table-clustered 95% CI |
-|---|---|---|---|---|---|---|---|---|
-| j80 | Coordinate-text baseline (LoRA rank 16) | 8,798,208 | shuffled + `[rXcY]` prompt tags | 63.91 / 71.33 | vs j22 (shuffled baseline) | +18.65 | 8.6e-45 | [+15.47, +21.88] |
-| j80 | Coordinate-text baseline (LoRA rank 16) | 8,798,208 | shuffled + `[rXcY]` prompt tags | 63.91 / 71.33 | vs j20 (DocGraph, shuffled) | +7.37 | 2.1e-10 | [+4.68, +10.07] |
-| j81 | Capacity-matched baseline (LoRA rank 57) | 31,343,616 | structured | 71.58 / 78.14 | vs j00e (rank-16 baseline, 70.50) | +1.08 | 0.2125 | [-0.60, +2.76] |
-| j00f vs j81 | DocGraph (structured, 72.54) vs capacity-matched baseline | 31,229,569 vs 31,343,616 | structured | 72.54 / 79.32 vs 71.58 / 78.14 | DocGraph vs j81 | +0.96 | 0.296 | [-0.66, +2.58] |
+**Shuffled input (row order corrupted)**
 
-Interpretation, as stated in the paper: a prompt-level row/column tag **beats
-DocGraph under shuffled order** (+7.37 EM with 8.8M trainable parameters
+| Run | System | Trainable params | EM / F1 | Paired comparison |
+|---|---|---:|---|---|
+| `j22` | Shuffled text baseline (LoRA rank 16) | 8,798,208 | 45.26 / 53.16 | anchor |
+| `j20` | DocGraph, shuffled (LoRA rank 16) | 31,229,569 | 56.53 / 64.23 | vs `j22`: +11.27 EM, p = 2.5e-21 |
+| `j80` | Coordinate-text baseline, shuffled + `[rXcY]` tags (**post-hoc**) | 8,798,208 | 63.91 / 71.33 | vs `j22`: +18.65 EM, p = 8.6e-45, CI [+15.47, +21.88]; vs `j20`: +7.37 EM, p = 2.1e-10, CI [+4.68, +10.07] |
+
+**Interpretation, as stated in the paper.** A prompt-level row/column tag
+**beats DocGraph under shuffled order** (+7.37 EM with 8.8M trainable parameters
 against 31.2M), so that gain does not require the graph encoder or vision
 features. On clean structured input, matching the baseline's adapter capacity
 (rank 57, 31,343,616 trainable parameters = 0.37% above DocGraph) raises the
 baseline to 71.58 EM and leaves DocGraph only +0.96 EM ahead (not significant),
 so most of the clean-input gap is consistent with capacity. The evidence
-supports cell geometry, not an advantage of the graph architecture over these
-controls.
+supports **cell geometry**, not an advantage of the graph architecture over
+these controls.
+
+## Pre-registered outcomes (unchanged from v5.1)
+
+| Gate / result | Outcome | Detail |
+|---|---|---|
+| **Gate 1** — flat input | **Failed** | +0.92 EM against +3.00 required. The primary pre-registered claim is not supported. |
+| **Gate 2** — graph-biased attention (V1) and cell-level visual cross-attention (V2) | **Not evaluated** | Both variants were dropped before running under the protocol's cut order; no Gate 2 result exists. |
+| **Gate 3** — TAT-DQA | **Failed** | +1.49 EM against +3.00 required. |
+| **Gate 4** — fine-tuned DocGraph vs fine-tuned patch-VLM (SmolVLM-500M) | **Passed, weak margin** | 72.54 vs 48.38 EM; median latency p50 103.73 vs 116.16 ms. The comparison is not like-for-like. |
+| **Once-only held-out test** (j56, n = 1,663) | Reported once | Baseline 67.83 EM / 75.76 F1; DocGraph 68.67 EM / 76.59 F1; +0.84 EM, exact McNemar p = 0.3326, table-clustered 95% CI [−0.72, +2.41]. No rerun or tuning on test. |
+| **Scrambled-order result** | Exploratory | +11.09 EM over the text baseline (2 seeds); DocGraph's gain disappears when cell box coordinates are zeroed. |
+
+## How DocGraph works
+
+![Architecture overview](assets/architecture.png)
+
+DocGraph fuses three signals per table cell for a LoRA-tuned
+Qwen2.5-0.5B-Instruct: (1) the mean input embedding of the cell's text tokens,
+(2) a 3-layer relational graph attention encoder (8 heads, hidden size 512)
+over the cell boxes with five edge types (right, down, left, up, header span),
+and (3) frozen SigLIP-base-patch16-512 features with RoIAlign (7×7) per cell
+box. A LayerNorm fusion gives one vector `z` per cell, and 16 learned queries
+cross-attend over all vision patch tokens to produce global context vectors.
+See Section 4 of the manuscript for the full construction and equations.
 
 ## What changed in v5.2
 
 Pre-registered results, gate outcomes, test results, and existing tables were
-not changed. The changes are concentrated on 15 pages (1, 3, 4, 22, 34, 36,
-37, 38, 39, 40, 41, 43, 45, 46, 47), plus the running header on all other
-pages and PDF metadata. See `CHANGELOG.md` for the exact page-by-page list.
+**not** changed. Content changed on 15 pages (1, 3, 4, 22, 34, 36, 37, 38, 39,
+40, 41, 43, 45, 46, 47), plus the running header on the remaining pages and PDF
+metadata. See [`CHANGELOG.md`](CHANGELOG.md) for the exact page-by-page list.
 
-1. **New results subsection (page 41, Section 11.3.1).** Table 36 now marks
-   the coordinate-text and capacity-matched controls as run post-hoc and keeps
+1. **New results subsection (page 41, Section 11.3.1).** Table 36 marks the
+   coordinate-text and capacity-matched controls as run post-hoc and keeps
    intermediate corruption as proposed. New Table 37 reports j80, j81 and the
-   four anchors; paired comparisons and a Reading paragraph report the results
-   and their limits.
+   four anchors, with paired comparisons and a Reading paragraph.
 2. **Abstract, introduction, discussion, limitations, conclusion and appendices
-   updated (pages 1, 3, 4, 22, 34, 36, 37, 38, 39, 40, 41, 46).** The earlier
+   updated (pages 1, 3, 4, 22, 34, 36, 37, 38, 39, 40, 41, 46).** Earlier
    "not tested / remains open / would show" wording for the two controls is
-   replaced with the actual outcomes. Intermediate corruption and Gate 2
-   remain explicitly unrun.
-3. **Run ledger and compute updated (pages 39, 45, 47).** The ledger now has 56
-   job records, 40 with recorded times, totaling 68.18 h (39.39 h log-derived
-   + 28.79 h archive-derived; 16 UNKNOWN). The two added log spans are j80
-   1.6720 h (1.67 displayed) and j81 1.5510 h (1.55 displayed). `data/runtimes.csv`
-   remains the unedited v5.1 snapshot; the two rows are in
-   `results/runtimes_posthoc.csv` and `results/posthoc_compute.json`.
+   replaced with the actual outcomes. Intermediate corruption and Gate 2 remain
+   explicitly unrun.
+3. **Run ledger and compute updated (pages 39, 45, 47).** 56 job records, 40 with
+   recorded times, totaling 68.18 h (39.39 h log-derived + 28.79 h
+   archive-derived; 16 UNKNOWN). Added spans: j80 1.6720 h and j81 1.5510 h.
+   `data/runtimes.csv` remains the unedited v5.1 snapshot; the two new rows are
+   in `results/runtimes_posthoc.csv` and `results/posthoc_compute.json`.
 4. **Provenance and checklist (pages 43, 47).** Appendix B adds the post-hoc
    result paths and names `analyze_posthoc.py`. Appendix F records code
    released = yes, post-hoc seed 0, the post-hoc controls, and the updated
    compute total.
-5. **Version bump.** Date line and metadata describe version 5.2 (2026-12-26),
-   and all 53 running headers changed from `MANUSCRIPT v5.1` to
-   `MANUSCRIPT v5.2`.
+5. **Version bump.** Date line and metadata describe version 5.2 (2026-12-26);
+   all 53 running headers changed from `MANUSCRIPT v5.1` to `MANUSCRIPT v5.2`.
 
-## Reproducing the post-hoc statistics
+## Repository map
+
+```text
+.
+├── paper/DocGraph_Paper_v5.2.pdf     # 54-page manuscript (v5.2)
+├── protocol/PRE_REGISTRATION.md      # frozen pre-registration protocol
+├── code/                             # training + evaluation scripts and docs
+│   ├── scripts/                      # pipeline, model, eval, post-hoc stats
+│   ├── docs/                         # run templates, job ledger, roadmap notes
+│   └── requirements.txt
+├── notebooks/                        # exact Kaggle notebooks: j56, j80, j81
+├── results/                          # official/raw dev evals + paired stats
+│   ├── anchors/                      # j00e, j00f, j22, j20
+│   ├── j80_coord_text_s0/            # post-hoc coordinate-text baseline
+│   ├── j81_capacity_s0/              # post-hoc capacity-matched baseline
+│   ├── posthoc_paired_stats.json
+│   ├── posthoc_compute.json
+│   └── runtimes_posthoc.csv
+├── data/                             # historical supporting records (v5.1 snapshot)
+├── assets/                           # banner, chart, architecture, social card
+├── .github/workflows/verify.yml      # CI: manifest check + syntax check
+├── CHANGELOG.md                      # page-by-page v5.2 changes
+├── CITATION.cff                      # GitHub "Cite this repository" metadata
+├── MANIFEST.sha256                   # checksums for every file except itself
+└── README.md
+```
+
+**Start here**
+
+| Path | What it is |
+|---|---|
+| `paper/DocGraph_Paper_v5.2.pdf` | Revised 54-page manuscript (version 5.2). SHA-256 `a84bf2420a2c787f429121897c9f0d7f6b6bebd60f5cca18881730ca88d2d340`. |
+| `protocol/PRE_REGISTRATION.md` | Frozen pre-registration protocol (dated 2026-12-15). SHA-256 `5265ff793a630b5163a1c05271512a4fdef2347f52b3d095ac43caeb0073a956`, matching Appendix E of the paper. File bytes are unchanged. |
+| `code/` | Training and evaluation scripts, shared modules, requirements, run templates and project docs. Start with [`code/README.md`](code/README.md). |
+| `notebooks/` | Exact private Kaggle notebooks (and metadata) for the once-only test evaluation (j56) and the two post-hoc controls (j80, j81). See [`notebooks/README.md`](notebooks/README.md). |
+| `results/` | Official TAT-QA dev scores for the four anchor runs and the two post-hoc controls, plus paired statistics and log-span timing. See [`results/README.md`](results/README.md). |
+| `data/` | Supporting research records from 2026-12-25: run ledger (`runtimes.csv`, 54 job rows in the v5.1 snapshot), data-collection report, licences, truncation, preprocessing cost, TAT-DQA summaries, versions, reference check, and the original proposal for the two controls. These files are unedited historical records; see [`data/README.md`](data/README.md). |
+| `assets/` | README banner, results chart, architecture overview, and a 1280×640 social preview card (`assets/social-preview.png`) for GitHub's Settings → Social preview. |
+
+## Quickstart
+
+Clone and verify the exact package bytes:
+
+```bash
+git clone https://github.com/abhisheikadithiya-b/docgraph.git
+cd docgraph
+sha256sum -c MANIFEST.sha256
+```
+
+### Reproducing the post-hoc statistics
 
 The TAT-QA dataset files are not redistributed here; download them with the
 script (from the repository root):
@@ -128,50 +205,30 @@ python code/scripts/analyze_posthoc.py --gold data/tatqa_dataset_dev.json \
     --out results/posthoc_paired_stats.json
 ```
 
-Training commands for j80 and j81 (and the anchors) are in `code/README.md`
-and in the notebooks. The two post-hoc controls ran on Kaggle Tesla T4 with
-LoRA rank 16 (`--serialize shuffle_rc`) and rank 57 (`--serialize structured`)
-respectively.
+Training commands for j80 and j81 (and the anchors) are in
+[`code/README.md`](code/README.md) and in the notebooks. The two post-hoc
+controls ran on Kaggle Tesla T4 with LoRA rank 16 (`--serialize shuffle_rc`)
+and rank 57 (`--serialize structured`) respectively.
 
 ## Still not done / known gaps
 
-- **Gate 2 (V1 graph-biased attention, V2 cell-level visual cross-attention):
-  not implemented and not run.** No Gate 2 numbers are reported or implied.
-- **Intermediate corruption levels: not run.** Only the all-or-nothing shuffle
-  was tested; the proposed 25/50/75% row-shuffling experiment remains optional.
-- **Manual error analysis: not done.** Appendix I reports quantitative
-  breakdowns only; no manual categorisation or worked examples were produced.
-- **Related-work expansion: not done.** Section 2 is unchanged from earlier
-  drafts.
-- **Companion PDF: not updated.** `DocGraph_Research_Companion.pdf` is a stale
-  15-page document and is not included.
-- **Protocol was not externally registered.** Its timing evidence is local file
-  metadata and a hash (Appendix E). Uploading the frozen file makes the hash
-  public via the repository history, but a public archive/DOI deposit would be
-  stronger.
-- **Run-time record is partial.** 16 of 56 job records have no recorded time;
-  no GPU-busy time and no energy or carbon figure were measured. Recorded hours
-  are session-log spans, not billed GPU hours.
-- **Other unrun items in the paper:** OCR-text and stronger-VLM variants,
-  ConvFinQA, MultiHiertt, 1.5B scale, low-data Phase F/H and the local Phase J
-  7B probe remain unrun or unreported. The FinQA pilot is single-seed and was a
-  NO-GO.
-- **Checkpoints not included.** Adapter weights and Kaggle working directories
-  are not in this repository; the notebooks and code are.
-- **Raw evaluation files are a selected set.** Included are official and raw
-  dev evaluation files for the four TAT-QA anchors (j00e, j00f, j22, j20) and
-  the two post-hoc controls (j80, j81), which are sufficient to reproduce the
-  v5.2 Table 37 and paired statistics. Raw outputs for TAT-DQA, the j66-j79
-  ablations, FinQA, latency benchmarks, and the test split are not included;
-  Appendix B of the paper lists their source paths in the author's archive.
-- **Two analysis scripts cited in the paper were not available.** The original
-  `canonical_stats.py` (Appendix K.3) and `run_pairs.sh` (Appendix B) were not
-  present in the workspace when this release was packaged. For the included
-  files, the paired McNemar tests, question bootstrap and table-clustered
-  bootstrap can be reproduced with `code/scripts/analyze_posthoc.py`; related
-  utilities are `paired_stats.py`, `pooled.py` and `pooled_struct.py`. The full
-  script that regenerated every table in the paper was not recoverable.
-- **Licence file not included.** See the licence note below.
+| Area | Status |
+|---|---|
+| **Gate 2** (V1 graph-biased attention, V2 cell-level visual cross-attention) | Not implemented and not run. No Gate 2 numbers are reported or implied. |
+| **Intermediate corruption levels** | Not run. Only all-or-nothing shuffling was tested; the proposed 25/50/75% row-shuffling experiment remains optional. |
+| **Manual error analysis** | Not done. Appendix I reports quantitative breakdowns only; no manual categorisation or worked examples were produced. |
+| **Related-work expansion** | Not done. Section 2 is unchanged from earlier drafts. |
+| **Companion PDF** | Not updated. `DocGraph_Research_Companion.pdf` is a stale 15-page document and is not included. |
+| **Protocol registration** | Not externally registered. Timing evidence is local file metadata and a hash (Appendix E). The frozen file is public in this repository, but a public archive/DOI deposit would be stronger. |
+| **Run-time record** | Partial. 16 of 56 job records have no recorded time; no GPU-busy time and no energy or carbon figure were measured. Recorded hours are session-log spans, not billed GPU hours. |
+| **Other unrun items in the paper** | OCR-text and stronger-VLM variants, ConvFinQA, MultiHiertt, 1.5B scale, low-data Phase F/H and the local Phase J 7B probe remain unrun or unreported. The FinQA pilot is single-seed and was a NO-GO. |
+| **Checkpoints** | Not included. Adapter weights and Kaggle working directories are not in this repository; the notebooks and code are. |
+| **Raw evaluation files** | A selected set. Included are official and raw dev evaluation files for the four TAT-QA anchors (j00e, j00f, j22, j20) and the two post-hoc controls (j80, j81), sufficient to reproduce the v5.2 Table 37 and paired statistics. Raw outputs for TAT-DQA, the j66–j79 ablations, FinQA, latency benchmarks, and the test split are not included; Appendix B lists their source paths in the author's archive. |
+| **Two analysis scripts cited in the paper** | Not available. The original `canonical_stats.py` (Appendix K.3) and `run_pairs.sh` (Appendix B) were not present in the workspace when this release was packaged. For the included files, the paired McNemar tests, question bootstrap and table-clustered bootstrap can be reproduced with `code/scripts/analyze_posthoc.py`; related utilities are `paired_stats.py`, `pooled.py` and `pooled_struct.py`. The full script that regenerated every table in the paper was not recoverable. |
+| **Manuscript front matter** | Author, affiliation, contact, target venue and submission ID are blank (`-`) on page 1 of the PDF. |
+| **Appendix B editorial note** | The TAT-DQA per-seed EM row still says "verify against raw files". The values were verified locally against raw outputs (j36 60.04/66.37, j37 60.22/66.97, j38 58.70/65.59, j39 58.58/65.53); the note remains in the PDF. |
+| **Other optional analyses** | Appendix K.4 lists items not computed: ablation breakdowns by scale and table size, full TAT-DQA breakdowns, multiple-comparison corrections, and truncation causality. Some noise/test seed-level intervals in Table 24b are dashes. |
+| **Licence** | No licence file included. See [Licence](#licence). |
 
 ## Data and repository notes
 
@@ -196,36 +253,43 @@ respectively.
   archive intervals exist. For Phase E this gives 18.44 h; archive intervals
   for j38, j39, j39b and j39c would instead give 13.32 h (training and
   evaluation only). The j39b/j39c log spans include parse gaps of about
-  2.3-2.4 h each. Archive timestamps may not equal true run start/end. Per-job
+  2.3–2.4 h each. Archive timestamps may not equal true run start/end. Per-job
   values are rounded to two decimals while phase and grand totals use
   unrounded values.
 
-## Licence note
+## Citation
 
-No licence file is included for the manuscript, code, or this bundle. Without
-a licence, default copyright applies and others do not receive reuse rights;
-the author should choose and add a licence (for example MIT for code and
-CC BY 4.0 for the paper) if reuse should be permitted. Third-party dataset and
-model licence strings are quoted exactly, with sources and access date
-(2026-12-25), in `data/licences.csv`; the manuscript's Section 9 Licences
-paragraph summarises them.
+GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff).
+The author metadata uses the repository owner name; update it if the
+manuscript author list changes when the front matter is filled in.
 
-## Repository
-
-This package is published as a public GitHub repository:
-**https://github.com/abhisheikadithiya-b/docgraph**
-
-The `main` branch holds the v5.2 manuscript, code, notebooks, results, data
-records, frozen protocol, README, CHANGELOG and manifest. To clone and verify
-the package:
-
-```bash
-git clone https://github.com/abhisheikadithiya-b/docgraph.git
-cd docgraph
-sha256sum -c MANIFEST.sha256
+```bibtex
+@misc{adithiya2026docgraph,
+  author       = {{Abhisheik Adithiya B}},
+  title        = {DocGraph: When Reading Order Breaks --- manuscript v5.2 release},
+  year         = {2026},
+  howpublished = {\url{https://github.com/abhisheikadithiya-b/docgraph}},
+  note         = {Manuscript v5.2; code, notebooks, results, and frozen protocol}
+}
 ```
 
-## Verification
+## Licence
+
+No licence file is included for the manuscript, code, or this bundle. Without a
+licence, default copyright applies and others do not receive reuse rights; the
+author should choose and add a licence (for example MIT for code and CC BY 4.0
+for the paper) if reuse should be permitted. Third-party dataset and model
+licence strings are quoted exactly, with sources and access date (2026-12-25),
+in `data/licences.csv`; the manuscript's Section 9 Licences paragraph
+summarises them.
+
+## Repository, releases and verification
+
+- **Public repository:** <https://github.com/abhisheikadithiya-b/docgraph>
+- **Releases:** <https://github.com/abhisheikadithiya-b/docgraph/releases>
+  (the `v5.2` release attaches the manuscript PDF and a ZIP of this package).
+- **CI:** [`.github/workflows/verify.yml`](.github/workflows/verify.yml) checks
+  `MANIFEST.sha256` and compiles every Python script on each push to `main`.
 
 ```bash
 sha256sum -c MANIFEST.sha256

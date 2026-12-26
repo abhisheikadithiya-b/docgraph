@@ -1,0 +1,69 @@
+name: Verify release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA-256 manifest
+        run: sha256sum -c MANIFEST.sha256
+
+      - name: Compile-check Python scripts
+        run: |
+          python3 - <<'PY'
+          import glob
+          import sys
+
+          files = sorted(glob.glob('code/scripts/*.py'))
+          failures = []
+          for path in files:
+              try:
+                  compile(open(path, encoding='utf-8').read(), path, 'exec')
+              except Exception as exc:
+                  failures.append((path, repr(exc)))
+
+          print(f'compiled {len(files)} scripts; failures: {len(failures)}')
+          for path, exc in failures:
+              print(path, exc)
+          sys.exit(1 if failures else 0)
+          PY
+
+      - name: Validate notebooks are output-free JSON
+        run: |
+          python3 - <<'PY'
+          import glob
+          import json
+          import sys
+
+          failures = []
+          for path in sorted(glob.glob('notebooks/*.ipynb')):
+              try:
+                  with open(path, encoding='utf-8') as fh:
+                      nb = json.load(fh)
+              except Exception as exc:
+                  failures.append((path, f'invalid JSON: {exc}'))
+                  continue
+              outputs = sum(
+                  len(cell.get('outputs', []))
+                  for cell in nb.get('cells', [])
+                  if cell.get('cell_type') == 'code'
+              )
+              if outputs:
+                  failures.append((path, f'{outputs} stored outputs'))
+
+          print(f'validated notebooks; failures: {len(failures)}')
+          for path, reason in failures:
+              print(path, reason)
+          sys.exit(1 if failures else 0)
+          PY

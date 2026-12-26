@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, code, results, or records, please cite this repository."
+title: "DocGraph: When Reading Order Breaks — manuscript v5.2 release"
+type: software
+authors:
+  - name: "Abhisheik Adithiya B"
+version: "5.2"
+date-released: "2026-12-26"
+repository-code: "https://github.com/abhisheikadithiya-b/docgraph"
+url: "https://github.com/abhisheikadithiya-b/docgraph"
+abstract: >-
+  DocGraph studies whether cell geometry helps small language models answer
+  questions over financial tables. This release contains the 54-page v5.2
+  manuscript, training and evaluation code, notebooks, selected official
+  evaluation results, supporting records, and the frozen pre-registration
+  protocol. The v5.2 revision adds two single-seed post-hoc baseline controls
+  (coordinate-text j80 and capacity-matched j81) and reports that the evidence
+  supports cell geometry rather than an advantage of the graph architecture
+  over simpler controls.
+keywords:
+  - table question answering
+  - TAT-QA
+  - DocGraph
+  - vision-language models
+  - graph neural networks
+  - LoRA
+  - reproducibility
+  - pre-registration
