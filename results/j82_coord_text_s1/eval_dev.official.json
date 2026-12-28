@@ -1,0 +1,31 @@
+{
+ "eval": "/kaggle/working/out/j82_base_shuf_rc_s1/eval_dev.json",
+ "gold": "data/tatqa_dataset_dev.json",
+ "summary": {
+  "EM": 63.55,
+  "F1": 70.68,
+  "n": 1668,
+  "by_type": {
+   "span": {
+    "n": 701,
+    "EM": 57.63,
+    "F1": 71.24
+   },
+   "multi-span": {
+    "n": 217,
+    "EM": 70.97,
+    "F1": 81.79
+   },
+   "arithmetic": {
+    "n": 718,
+    "EM": 68.38,
+    "F1": 68.38
+   },
+   "count": {
+    "n": 32,
+    "EM": 34.38,
+    "F1": 34.38
+   }
+  }
+ }
+}

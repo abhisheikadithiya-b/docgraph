@@ -1,22 +1,28 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, code, results, or records, please cite this repository."
-title: "DocGraph: When Reading Order Breaks — manuscript v5.2 release"
+title: "DocGraph: Simple Row/Column Tags Beat a Graph Encoder on Scrambled TAT-QA Tables — manuscript v5.3 release"
 type: software
 authors:
   - name: "Abhisheik Adithiya B"
-version: "5.2"
-date-released: "2026-12-26"
+version: "5.3"
+date-released: "2026-12-27"
 repository-code: "https://github.com/abhisheikadithiya-b/docgraph"
 url: "https://github.com/abhisheikadithiya-b/docgraph"
 abstract: >-
   DocGraph studies whether cell geometry helps small language models answer
-  questions over financial tables. This release contains the 54-page v5.2
-  manuscript, training and evaluation code, notebooks, selected official
-  evaluation results, supporting records, and the frozen pre-registration
-  protocol. The v5.2 revision adds two single-seed post-hoc baseline controls
-  (coordinate-text j80 and capacity-matched j81) and reports that the evidence
-  supports cell geometry rather than an advantage of the graph architecture
-  over simpler controls.
+  questions over financial tables. This release contains the 58-page v5.3
+  manuscript (with v5.2 preserved unchanged), training and evaluation code,
+  notebooks, official evaluation results for 3-seed anchors and post-hoc
+  controls (j80-j87), supporting records, and the frozen pre-registration
+  protocol. On scrambled TAT-QA dev, true-layout row/column prompt tags
+  (j80/j82/j83) beat DocGraph across 3 post-hoc seeds (+6.33 EM, seed t-CI
+  [+3.56, +9.11], cluster p < 0.0002; not tested on test, OCR tables, or other
+  datasets). On clean structured input, the seed-0 capacity claim is not
+  supported across 3 seeds (rank-57 vs rank-16: +0.06 EM, t-CI [-2.63, +2.75]),
+  while DocGraph's lead over rank-57 (+1.86 EM, cluster p = 0.0014) is not
+  proven because the 3-seed t-interval includes zero ([-0.30, +4.02]; test
+  remains +0.84 EM, p = 0.33, one seed). Appendix I adds a 100-case error
+  analysis (AI-labelled and AI-reviewed, not human-verified).
 keywords:
   - table question answering
   - TAT-QA

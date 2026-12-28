@@ -1,0 +1,31 @@
+{
+ "eval": "results/phaseC/j23_base_shuf_s1/eval_dev.json",
+ "gold": ".official/tatqa_dataset_dev.json",
+ "summary": {
+  "EM": 47.48,
+  "F1": 55.13,
+  "n": 1668,
+  "by_type": {
+   "span": {
+    "n": 701,
+    "EM": 49.36,
+    "F1": 63.16
+   },
+   "multi-span": {
+    "n": 217,
+    "EM": 64.52,
+    "F1": 78.73
+   },
+   "arithmetic": {
+    "n": 718,
+    "EM": 40.95,
+    "F1": 40.95
+   },
+   "count": {
+    "n": 32,
+    "EM": 37.5,
+    "F1": 37.5
+   }
+  }
+ }
+}

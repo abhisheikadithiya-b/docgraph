@@ -1,0 +1,151 @@
+{
+ "generated": "2026-12-27T09:34:05+05:30",
+ "note": "j82-j87 are the seed-1/2 replications of the post-hoc controls, run on 2026-12-26 (j82-j85) and 2026-12-27 (j86-j87) after the frozen gates and test evaluation. Only their Kaggle log spans are added here; data/runtimes.csv remains the unedited v5.1 snapshot (54 job rows + totals), and results/posthoc_compute.json holds the j80/j81 spans from v5.2.",
+ "jobs": {
+  "j82": {
+   "ref": "adithiyab/j82-base-shuf-rc-s1-posthoc",
+   "output_dir": "j82_coord_text_s1",
+   "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "accelerate": "1.15.0"
+   },
+   "log_first_time_s": 11.683769,
+   "log_last_time_s": 6028.114412,
+   "log_start": "+00:00:11.68",
+   "log_end": "+01:40:28.11",
+   "n_log_events": 216,
+   "span_seconds": 6016.431,
+   "runtime_hours": 1.6712,
+   "runtime_hours_exact": 1.6712307341436112,
+   "prompt_gate_lines": [
+    "PASS: 160/160 checked tables have exactly the baseline context tokens."
+   ],
+   "log_source": "Kaggle API kernels_logs_stream persisted session log; event time = seconds since session start; runtime = last - first (same convention as j20 in data/runtimes.csv)"
+  },
+  "j83": {
+   "ref": "adithiyab/j83-base-shuf-rc-s2-posthoc",
+   "output_dir": "j83_coord_text_s2",
+   "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "accelerate": "1.15.0"
+   },
+   "log_first_time_s": 11.078607,
+   "log_last_time_s": 5937.651344,
+   "log_start": "+00:00:11.08",
+   "log_end": "+01:38:57.65",
+   "n_log_events": 212,
+   "span_seconds": 5926.573,
+   "runtime_hours": 1.6463,
+   "runtime_hours_exact": 1.6462702046930555,
+   "prompt_gate_lines": [
+    "PASS: 160/160 checked tables have exactly the baseline context tokens."
+   ],
+   "log_source": "Kaggle API kernels_logs_stream persisted session log; event time = seconds since session start; runtime = last - first (same convention as j20 in data/runtimes.csv)"
+  },
+  "j84": {
+   "ref": "adithiyab/j84-baseline-lora-rank-57-seed-1-post-hoc",
+   "output_dir": "j84_capacity_s1",
+   "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "accelerate": "1.15.0"
+   },
+   "log_first_time_s": 6.522713,
+   "log_last_time_s": 5287.859392,
+   "log_start": "+00:00:06.52",
+   "log_end": "+01:28:07.86",
+   "n_log_events": 213,
+   "span_seconds": 5281.337,
+   "runtime_hours": 1.467,
+   "runtime_hours_exact": 1.4670379663938888,
+   "prompt_gate_lines": [
+    "PASS: 120/120 checked tables have exactly the baseline context tokens."
+   ],
+   "log_source": "Kaggle API kernels_logs_stream persisted session log; event time = seconds since session start; runtime = last - first (same convention as j20 in data/runtimes.csv)"
+  },
+  "j85": {
+   "ref": "adithiyab/j85-baseline-lora-rank-57-seed-2-post-hoc",
+   "output_dir": "j85_capacity_s2",
+   "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "accelerate": "1.15.0"
+   },
+   "log_first_time_s": 6.108157,
+   "log_last_time_s": 5586.15825,
+   "log_start": "+00:00:06.11",
+   "log_end": "+01:33:06.16",
+   "n_log_events": 209,
+   "span_seconds": 5580.05,
+   "runtime_hours": 1.55,
+   "runtime_hours_exact": 1.5500139148041667,
+   "prompt_gate_lines": [
+    "PASS: 120/120 checked tables have exactly the baseline context tokens."
+   ],
+   "log_source": "Kaggle API kernels_logs_stream persisted session log; event time = seconds since session start; runtime = last - first (same convention as j20 in data/runtimes.csv)"
+  },
+  "j86": {
+   "ref": "adithiyab/j86-docgraph-shuffle-seed-2-post-hoc",
+   "output_dir": "j86_dg_shuffle_s2",
+   "packages": {},
+   "log_first_time_s": 8.98906,
+   "log_last_time_s": 5794.511277,
+   "log_start": "+00:00:08.99",
+   "log_end": "+01:36:34.51",
+   "n_log_events": 405,
+   "span_seconds": 5785.522,
+   "runtime_hours": 1.6071,
+   "runtime_hours_exact": 1.6070895049388891,
+   "prompt_gate_lines": [
+    "PASS: 120/120 checked tables have exactly the baseline context tokens."
+   ],
+   "log_source": "Kaggle API kernels_logs_stream persisted session log; event time = seconds since session start; runtime = last - first (same convention as j20 in data/runtimes.csv)"
+  },
+  "j87": {
+   "ref": "adithiyab/j87-baseline-shuffle-seed-2-post-hoc",
+   "output_dir": "j87_base_shuffle_s2",
+   "packages": {},
+   "log_first_time_s": 7.269653,
+   "log_last_time_s": 4713.065753,
+   "log_start": "+00:00:07.27",
+   "log_end": "+01:18:33.07",
+   "n_log_events": 365,
+   "span_seconds": 4705.796,
+   "runtime_hours": 1.3072,
+   "runtime_hours_exact": 1.3071655834247222,
+   "prompt_gate_lines": [
+    "PASS: 120/120 checked tables have exactly the baseline context tokens."
+   ],
+   "log_source": "Kaggle API kernels_logs_stream persisted session log; event time = seconds since session start; runtime = last - first (same convention as j20 in data/runtimes.csv)"
+  }
+ },
+ "totals": {
+  "base_job_records": 56,
+  "base_valued_records": 40,
+  "base_unknown_records": 16,
+  "base_log_rows": 21,
+  "base_log_hours": 39.38668160343528,
+  "base_archive_rows": 19,
+  "base_archive_hours": 28.791,
+  "base_total_hours": 68.17768160343527,
+  "added_job_records": 6,
+  "added_hours": 9.2488,
+  "added_hours_exact": 9.248807908398334,
+  "job_records": 62,
+  "valued_records": 46,
+  "unknown_records": 16,
+  "log_rows": 27,
+  "log_hours": 48.6355,
+  "log_hours_exact": 48.63548951183361,
+  "archive_rows": 19,
+  "archive_hours": 28.791,
+  "total_hours": 77.4265,
+  "total_hours_exact": 77.42648951183361
+ }
+}

@@ -1,4 +1,90 @@
-# Changes in DocGraph_Paper_v5.2.pdf (relative to v5.1)
+# Changes in DocGraph_Paper_v5.3.pdf (relative to v5.2)
+
+Revised: 2026-12-27. Previous: `paper/DocGraph_Paper_v5.2.pdf` (54 pages,
+preserved unchanged, SHA-256
+`a84bf2420a2c787f429121897c9f0d7f6b6bebd60f5cca18881730ca88d2d340`). Released
+manuscript: `paper/DocGraph_Paper_v5.3.pdf` (58 pages, SHA-256
+`170c743967bd266476e58160681c50cb02b088281170d16cca282bba8a9a3f12`).
+
+No seed-0 result, pre-registered gate outcome, or once-only held-out test-split
+value (`+0.84 EM`, `p = 0.3326`, one seed; page 25) was changed. All new runs
+(`j82`–`j87`, joining `j80`–`j81`) are labelled **post-hoc / exploratory, dev
+only**.
+
+## Key changed claims (v5.2 to v5.3)
+
+- **Title & scope (page 1, running headers):** Retitled to *"Simple Row/Column
+  Tags Beat a Graph Encoder on Scrambled TAT-QA Tables"* (subtitle: *"Post-hoc
+  multi-seed dev study using true-layout tags, with honest negative results"*).
+  Scoped strictly to **TAT-QA dev with true-layout `[rXcY]` prompt tags** —
+  explicitly not established on test, OCR tables, or other datasets.
+- **Section 7.4, 7.6, and page-42 rule (pages 34, 42):** Restored heading
+  *"7.6 What carries the shuffled-order gain"* on page 34; updated Section 7.4
+  to report the 3-seed shuffle range (`+9.41` to `+11.27`, range `1.86`; `0.36`
+  across the two pre-v5.3 seeds); replaced *"Pre-specified decision rule"* on
+  page 42 with *"Post-hoc decision rule"* (noting from backup logs that it was
+  set on `2026-12-26` after seeing seed-0 `j80`/`j81` and while `j82`/`j84`
+  were still running, before any `j82`–`j87` outputs were available; not part
+  of the pre-registration).
+- **Abstract & tightening (pages 1, 4, 37, 39) + uniform 11 pt body font:**
+  Rewrote the abstract to 220 words (question, tags result + dev/true-layout
+  limits first, failed gates, test result, capacity control, Appendix I);
+  removed the repeated long results paragraphs from pages 4 and 37 and
+  shortened the conclusion on page 39; standardized all patched body
+  paragraphs to native `Times-Roman 11.0 pt` (`14.5 pt` leading).
+- **Front matter (page 1):** `Authors:`, `Affiliations:`, `Contact:`, `Target
+  venue:`, and `Submission ID:` left blank without `"____"` or `"-"`
+  placeholders; date bumped to `2026-12-27 (version 5.3)`.
+- **Capacity claim reversed across 3 seeds (pages 1, 3, 4, 33, 37, 38, 39, 42,
+  `README.md`, `results/README.md`):** Removed the v5.2 seed-0 claim that
+  adapter capacity explains most of the clean-input gap. Across 3 dev seeds
+  (`j81`/`j84`/`j85` vs `j00e`/`j02`/`j04`), rank-57 averages 70.44 EM vs
+  70.38 EM for rank-16 (`+0.06 EM`, 3.12% of the `+1.92 EM` gap, seed t-CI
+  `[-2.63, +2.75]`, table-clustered `p = 0.9252`). The old seed-0 claim is
+  **not supported across 3 seeds**.
+- **DocGraph clean-input advantage kept unproven (pages 1, 3, 4, 33, 37, 38,
+  39, 42):** DocGraph averages `+1.86 EM` above rank-57 (table-clustered CI
+  `[+0.70, +3.02]`, cluster `p = 0.0014`), but the 3-seed t-interval still
+  includes zero (`[-0.30, +4.02]`, just as `dg_struct - base_struct` is
+  `[-0.63, +4.46]`; test remains `+0.84 EM`, `p = 0.33`, one seed). Explicitly
+  stated as **not proven**.
+- **True-layout tags 3-seed replication (pages 1, 3, 4, 22, 33, 34, 36, 37, 38,
+  39, 41, 42):** `j80`/`j82`/`j83` average 63.39 EM (`+16.87 EM` vs plain
+  shuffled baseline, seed t-CI `[+13.03, +20.70]`; `+6.33 EM` vs shuffled
+  DocGraph, per-seed `+7.37`, `+5.16`, `+6.47`, seed t-CI `[+3.56, +9.11]`,
+  table-clustered CI `[+3.94, +8.75]`, cluster `p < 0.0002`).
+- **Shuffle seed-2 replication (pages 19, 36, 39, 42):** Added post-hoc `j86`
+  (DocGraph shuffled seed 2: 56.24 EM / 64.11 F1) and `j87` (baseline shuffled
+  seed 2: 46.82 EM / 55.08 F1; `+9.41 EM`, `p = 2.1e-15`). Pre-v5.3 2-seed
+  anchor (`+11.09 EM`) is retained alongside the 3-seed replication
+  (`+10.53 EM`, seed t-CI `[+8.08, +12.98]`, cluster `p < 0.0002`).
+- **Table numbering collision fixed (pages 41–42):** Old v5.2 post-hoc
+  Table 37 renumbered to **Table 40** (seed-0 anchors) so **Table 37** uniquely
+  denotes the untouched page-25 test-split table. Inserted page 42 holds
+  **Table 41** (3-seed scores) and **Table 42** (3-seed paired comparisons),
+  with `p_fmt(0.0)` displayed as `< 0.0002`.
+- **Compute ledger & package logging (pages 16, 39, 43, 46, 48):** Updated from
+  `40 of 56` (`68.18 h`) to **`46 of 62` job records (`77.43 h`)**:
+  `48.64 h` log-derived (`27` rows) + `28.79 h` archive-derived (`19` rows);
+  `16` UNKNOWN (`j82–j87` added `9.25 h`). `j82`–`j85` logged `torch
+  2.11.0+cu130`, `transformers 5.20.2`, `peft 0.21.2`, `accelerate 1.15.0`;
+  `j86`/`j87` did not print package versions (only a `peft` warning about
+  preinstalled `torchao 0.10.0`).
+- **Error analysis replaces "no manual error analysis" (pages 1, 2, 4, 34, 38,
+  39, 44, 48, 51–54):** Appendix I (4 pages) reports a stratified 100-case
+  discordant error analysis (`j20` vs `j80`, seed 0), explicitly labelled
+  **"AI-labelled and AI-reviewed, not human-verified"** everywhere (never
+  called manual or human analysis). Pass 2 changed **5 labels** (all Group B:
+  `B10`, `B18`, `B27`, `B36`, `B38`; Table I4), updated **42 reason strings**,
+  and flagged **13 unclear/borderline cases** (Table I5, including possible
+  gold/question ambiguities in `B14`, `B32`, `B43`, `B49`). Pass-2 totals:
+  arithmetic 44 (31 A, 13 B), lookup 27 (12, 15), unit_scale 12 (1, 11),
+  span_boundary 12 (3, 9), list_coverage 4 (3, 1), format_alias 1 (0, 1),
+  other 0.
+
+---
+
+# Historical: Changes in DocGraph_Paper_v5.2.pdf (relative to v5.1)
 
 Revised: 2026-12-26. Previous: `DocGraph_Paper_v5.1.pdf` (54 pages, preserved
 unchanged). New: `DocGraph_Paper_v5.2.pdf` (54 pages, SHA-256

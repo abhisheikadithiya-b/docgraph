@@ -2,10 +2,10 @@
 
 Copyright (c) 2026 Abhisheik Adithiya B
 
-The manuscript `DocGraph_Paper_v5.2.pdf` in this directory, and the visual
-assets in `../assets/` (banner, results chart, architecture diagram and social
-preview), are licensed under the **Creative Commons Attribution 4.0
-International License (CC BY 4.0)**.
+The manuscripts `DocGraph_Paper_v5.3.pdf` and `DocGraph_Paper_v5.2.pdf` in
+this directory, and the visual assets in `../assets/` (banner, results chart,
+architecture diagram and social preview), are licensed under the **Creative
+Commons Attribution 4.0 International License (CC BY 4.0)**.
 
 You are free to:
 

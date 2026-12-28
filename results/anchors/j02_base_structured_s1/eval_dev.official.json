@@ -1,0 +1,31 @@
+{
+ "eval": "results/phaseA/j02_base_clean_s1.eval_dev.json",
+ "gold": "/tmp/docwork/data/tatqa_dataset_dev.json",
+ "summary": {
+  "EM": 69.36,
+  "F1": 76.32,
+  "n": 1668,
+  "by_type": {
+   "span": {
+    "n": 701,
+    "EM": 63.2,
+    "F1": 76.93
+   },
+   "multi-span": {
+    "n": 217,
+    "EM": 77.42,
+    "F1": 86.54
+   },
+   "arithmetic": {
+    "n": 718,
+    "EM": 74.37,
+    "F1": 74.37
+   },
+   "count": {
+    "n": 32,
+    "EM": 37.5,
+    "F1": 37.5
+   }
+  }
+ }
+}
